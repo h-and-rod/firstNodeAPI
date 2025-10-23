@@ -38,6 +38,23 @@ app.get('/alunos', async (req, res) => {
   res.json(alunos);
 });
 
+// GET por ID — retorna um aluno específico
+app.get('/alunos/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({ error: 'ID inválido' });
+    }
+
+    const aluno = await Aluno.findById(id);
+    if (!aluno) return res.status(404).json({ error: 'Aluno não encontrado' });
+
+    res.json(aluno);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Atualiza aluno
 app.put('/alunos/:id', async (req, res) => {
     try {
@@ -74,6 +91,7 @@ app.delete('/alunos/:id', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
 
 
 // Configura a porta de acesso
